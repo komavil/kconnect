@@ -1,0 +1,2 @@
+#!/bin/bash
+ZIG_MODE=c++ exec "$(dirname "$0")/cc" "$@"

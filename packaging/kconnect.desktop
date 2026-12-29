@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=kconnect
+GenericName=Client SSH, SFTP/FTP et RDP
+Comment=Terminal SSH, transferts SFTP/FTP/FTPS et bureau à distance RDP dans une seule application
+Exec=kconnect
+Icon=kconnect
+Terminal=false
+Categories=Network;RemoteAccess;FileTransfer;
+Keywords=ssh;sftp;ftp;ftps;rdp;terminal;

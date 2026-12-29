@@ -1,0 +1,9 @@
+/target
+/dist/*
+!/dist/.gitkeep
+*.swp
+/kconnect-data/
+/docs/rea-evidence/*.json
+/scripts/zig-win/.libs/
+__pycache__/
+/.local/

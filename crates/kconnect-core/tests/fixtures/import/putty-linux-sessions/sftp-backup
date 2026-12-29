@@ -1,0 +1,11 @@
+Present=1
+HostName=192.0.2.30
+PortNumber=22
+Protocol=ssh
+UserName=sauvegarde
+PublicKeyFile=
+ProxyMethod=0
+ProxyHost=proxy
+ProxyPort=80
+TerminalType=xterm
+PortForwardings=

@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.1-alpha"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+authors = ["Gregory Roche", "Claude Code"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+
+[profile.dev]
+debug = 1

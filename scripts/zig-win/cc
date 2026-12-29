@@ -1,0 +1,38 @@
+#!/bin/bash
+# Compilation croisée Windows x86_64 (cible Rust x86_64-pc-windows-gnu) avec zig comme
+# compilateur C et éditeur de liens : pas besoin de mingw installé. ZIG = chemin de zig.
+# Les bibliothèques d'import livrées en lib<nom>.a (crates windows-*) sont passées par leur
+# chemin : l'éditeur de liens de zig ne les cherche pas sous -l en mode dynamique.
+# Bibliothèques d'import absentes du mingw de zig, générées une fois (zig dlltool) :
+# synchronization = API-MS-Win-Core-Synch-l1-2-0 (WaitOnAddress, utilisé par la bibliothèque std de Rust).
+here=$(cd "$(dirname "$0")" && pwd)
+libs=$here/.libs
+if [ ! -f "$libs/libsynchronization.a" ]; then
+    mkdir -p "$libs"
+    printf 'LIBRARY API-MS-Win-Core-Synch-l1-2-0.dll\nEXPORTS\nWaitOnAddress\nWakeByAddressSingle\nWakeByAddressAll\n' > "$libs/synchronization.def"
+    "${ZIG:-zig}" dlltool -m i386:x86-64 -d "$libs/synchronization.def" -l "$libs/libsynchronization.a" || exit 1
+fi
+Ldirs=("$libs")
+for x in "$@"; do case "$x" in -L) ;; -L*) Ldirs+=("${x#-L}");; esac; done
+prev=
+for x in "$@"; do [ "$prev" = "-L" ] && Ldirs+=("$x"); prev=$x; done
+a=()
+for x in "$@"; do
+    case "$x" in
+        # CRT mingw : zig fournit le sien (ucrt)
+        -lgcc_eh) a+=("-lunwind");;  # déroulement de pile : libunwind de LLVM fourni par zig
+        --target=*|-lgcc|-lgcc_s|-l:libpthread.a|-lmsvcrt|-lmingwex|-lmingw32|-Wl,--disable-auto-image-base|-Wl,-O1) ;;
+        # liste d'exports d'une cdylib (boringtun) : non gérée par zig, et la DLL n'est pas livrée
+        -Wl,*.def) ;;
+        -l*)
+            n=${x#-l}; found=
+            # aussi <nom>.lib (WebView2Loader.dll -> WebView2Loader.dll.lib, SDK WebView2 de webview2-com-sys)
+            for d in "${Ldirs[@]}"; do
+                [ -f "$d/lib$n.a" ] && { found="$d/lib$n.a"; break; }
+                [ -f "$d/$n.lib" ] && { found="$d/$n.lib"; break; }
+            done
+            a+=("${found:-$x}");;
+        *) a+=("$x");;
+    esac
+done
+exec "${ZIG:-zig}" cc -target x86_64-windows-gnu -L "$libs" "${a[@]}"

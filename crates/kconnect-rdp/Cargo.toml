@@ -1,0 +1,64 @@
+[package]
+name = "kconnect-rdp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+# IronRDP depuis le dépôt officiel, révision figée : les versions publiées sur crates.io
+# mélangent des épinglages exacts de `picky` incompatibles entre eux (connector 0.12 -> rc.26,
+# sspi 0.23.1 -> rc.27, server 0.13 -> connector 0.10). Voir docs/architecture.md.
+[dependencies]
+kconnect-i18n = { version = "0.0.1-alpha", path = "../kconnect-i18n" }
+tracing = "0.1"
+ironrdp-connector = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b" }
+ironrdp-session = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b" }
+ironrdp-graphics = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b" }
+ironrdp-pdu = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b" }
+ironrdp-input = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b" }
+ironrdp-cliprdr = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b" }
+ironrdp-displaycontrol = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b" }
+ironrdp-svc = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b" }
+ironrdp-dvc = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b" }
+ironrdp-core = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b" }
+ironrdp-tokio = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b" }
+ironrdp-async = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b" }
+ironrdp-egfx = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b" }
+ironrdp-mstsgu = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b", features = ["rustls"] }
+ironrdp-tls = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b", features = ["rustls-ring"] }
+tokio = { version = "1.54.1", features = ["full"] }
+sha2 = "0.11"
+hex = "0.4.3"
+zeroize = "1.9.2"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+# serveur de test (tests de bout en bout seulement, jamais dans les livrables)
+ironrdp-server = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b", default-features = false, features = ["rustls-ring", "helper", "egfx"], optional = true }
+async-trait = { version = "0.1.92", optional = true }
+tempfile = { version = "3.27.0", optional = true }
+less-avc = { version = "0.1.5", optional = true }
+rust_h264 = "0.6.1"
+
+[features]
+test-server = ["dep:ironrdp-server", "dep:async-trait", "dep:tempfile", "dep:less-avc"]
+# Décodage H.264 matériel VA-API (Linux) : cros-codecs (ChromeOS, BSD-3) sur cros-libva (FFI mince
+# vers libva). Construction : en-têtes libva/libdrm/libgbm + libclang (voir scripts/vaapi-env.sh).
+vaapi = ["dep:cros-codecs"]
+# Décodage H.264 matériel V4L2 M2M avec état (Raspberry Pi 4, /dev/video10) : v4l2r (ChromeOS).
+# Construction : libclang + en-têtes du noyau (videodev2.h) ; voir scripts/arm64/env.sh.
+v4l2 = ["dep:v4l2r", "dep:nix", "dep:anyhow"]
+
+[dev-dependencies]
+kconnect-rdp = { path = ".", features = ["test-server"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tempfile = "3.27.0"
+tokio = { version = "1.54.1", features = ["full"] }
+less-avc = "0.1.5"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+cros-codecs = { version = "=0.0.6", features = ["vaapi"], optional = true }
+v4l2r = { version = "=0.0.8", optional = true }
+nix = { version = "0.28", default-features = false, features = ["time"], optional = true }
+anyhow = { version = "1", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = ["Win32_Foundation", "Win32_Media_MediaFoundation", "Win32_System_Com", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common", "Win32_System_Com_StructuredStorage", "Win32_System_Variant"] }

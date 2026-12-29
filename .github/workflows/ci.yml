@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# kconnect — intégration continue publique : construction Linux de tout l'espace de travail et tests des crates
+# sans interface (coffre, clés, import, terminal, SSH/SFTP/FTP de bout en bout quand sshd et pyftpdlib sont là,
+# RDP contre un serveur IronRDP local, client Pangolin contre un faux serveur local), puis construction Windows MSVC.
+# Les livrables des releases (.deb, setup.exe, zip) sont construits par scripts/package.sh.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paquets de construction et de test
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libgtk-3-dev libxkbcommon-dev \
+            libfontconfig-dev openssh-server python3-pyftpdlib python3-openssl
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Construction
+        run: cargo build --workspace --all-targets
+      - name: Tests
+        run: cargo test -p kconnect-i18n -p kconnect-core -p kconnect-term -p kconnect-net -p kconnect-rdp -p kconnect-pangolin
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Construction (kconnect, aide web, installateur)
+        run: cargo build --release -p kconnect -p kconnect-webview -p kconnect-setup
+      - name: Tests
+        run: cargo test -p kconnect-i18n -p kconnect-core -p kconnect-term

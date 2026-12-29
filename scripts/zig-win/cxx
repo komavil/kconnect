@@ -1,0 +1,6 @@
+#!/bin/bash
+# Compilation croisée Windows x86_64 (cible Rust x86_64-pc-windows-gnu) avec zig comme
+# compilateur C/C++ et éditeur de liens : pas besoin de mingw installé. ZIG = chemin de zig.
+a=()
+for x in "$@"; do case "$x" in --target=*|-lgcc_eh|-lgcc|-lgcc_s|-l:libpthread.a) ;; *) a+=("$x");; esac; done
+exec "${ZIG:-zig}" c++ -target x86_64-windows-gnu "${a[@]}"

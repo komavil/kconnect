@@ -1,0 +1,19 @@
+[package]
+name = "kconnect-web"
+description = "Onglet Web de kconnect : pilotage de l'aide kconnect-webview (moteur web du système)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+# Aucune dépendance au moteur : kconnect lance l'aide `kconnect-webview` (crate du même nom, wry :
+# WebView2 sous Windows, WebKitGTK 4.1 sous Linux) et lui parle par lignes JSON sur stdin/stdout.
+# kconnect démarre donc même sans WebView2 ni WebKitGTK ; seul l'onglet Web est alors désactivé.
+[dependencies]
+kconnect-i18n = { version = "0.0.1-alpha", path = "../kconnect-i18n" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+url = "2.5"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = ["Win32_System_Threading"] }

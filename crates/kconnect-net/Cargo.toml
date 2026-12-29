@@ -1,0 +1,30 @@
+[package]
+name = "kconnect-net"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+kconnect-i18n = { version = "0.0.1-alpha", path = "../kconnect-i18n" }
+async-trait = "0.1.92"
+base64 = "0.23.1"
+bytes = "1.12.2"
+futures = "0.3.34"
+hex = "0.4.3"
+kconnect-core = { version = "0.0.1-alpha", path = "../kconnect-core" }
+russh = { version = "=0.64.1", default-features = false, features = ["ring", "flate2", "rsa"] }
+russh-sftp = "4.0.0"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rustls-pki-types = "1.16.0"
+sha2 = "0.11.3"
+suppaftp = { version = "13.1.0", features = ["tokio-rustls-ring", "deprecated"] }
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["full"] }
+tracing = "0.1.44"
+uuid = { version = "1.29.3", features = ["v4"] }
+webpki-roots = "1.0.12"
+zeroize = "1.9.2"
+
+[dev-dependencies]
+tempfile = "3.27.0"

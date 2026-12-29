@@ -1,0 +1,10 @@
+[package]
+name = "kconnect-i18n"
+description = "Langue de l'interface de kconnect (français / anglais)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+sys-locale = "0.3"

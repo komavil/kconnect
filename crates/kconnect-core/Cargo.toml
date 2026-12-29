@@ -1,0 +1,46 @@
+[package]
+name = "kconnect-core"
+description = "Modèle, coffre, clés, import PuTTY/FileZilla, SSH/SFTP/FTP de kconnect"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+kconnect-i18n = { version = "0.0.1-alpha", path = "../kconnect-i18n" }
+aes = "0.9.4"
+argon2 = "0.6.0"
+base64 = "0.23.1"
+cbc = { version = "0.2.1", features = ["alloc"] }
+chacha20poly1305 = "0.11.0"
+directories = "6.0.0"
+getrandom = { version = "0.4", features = ["sys_rng"] }
+hex = "0.4.3"
+hmac = "0.13.0"
+keyring = "4.2.0"
+roxmltree = "0.21.2"
+russh = { version = "=0.64.1", default-features = false, features = ["ring", "flate2", "rsa"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.11.3"
+thiserror = "2.0.21"
+tracing = "0.1.44"
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+zeroize = "1.9.2"
+rsa = "=0.10.0-rc.18"
+p256 = { version = "0.14", features = ["pkcs8"] }
+p384 = { version = "0.14", features = ["pkcs8"] }
+p521 = { version = "0.14", features = ["pkcs8"] }
+ed25519-dalek = { version = "3", features = ["pkcs8"] }
+pkcs8 = { version = "0.11", features = ["pem", "encryption"] }
+pkcs1 = { version = "=0.8.0-rc.4", features = ["pem"] }
+sha1 = "0.11"
+rand_core = "0.10"
+aes-gcm = { version = "0.11.1", default-features = false, features = ["aes", "alloc", "zeroize"] }
+scrypt = { version = "0.12.0", default-features = false }
+tar = { version = "0.4.47", default-features = false }
+ruzstd = "0.9.1"
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"
