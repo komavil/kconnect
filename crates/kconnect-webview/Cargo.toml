@@ -11,8 +11,8 @@ name = "kconnect-webview"
 path = "src/main.rs"
 
 [dependencies]
-kconnect-i18n = { version = "0.0.1-alpha", path = "../kconnect-i18n" }
-kconnect-web = { version = "0.0.1-alpha", path = "../kconnect-web" }
+kconnect-i18n = { version = "0.0.2-alpha", path = "../kconnect-i18n" }
+kconnect-web = { version = "0.0.2-alpha", path = "../kconnect-web" }
 serde_json = "1.0.154"
 wry = { version = "=0.58.2", default-features = false, features = ["os-webview", "x11"] }
 raw-window-handle = "0.6"

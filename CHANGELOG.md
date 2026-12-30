@@ -2,6 +2,13 @@
 
 All notable changes to kconnect. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [SemVer](https://semver.org/).
 
+## [0.0.2-alpha] — 2026-12-29
+
+### Fixed
+- **Application backup**: `.kbak` files made by earlier versions of kconnect, whose version numbers were higher, were refused
+  as "newer than the installed version". They can be restored again. Backups now carry a `generation` field, so that
+  version numbers are only compared within the same numbering.
+
 ## [0.0.1-alpha] — 2026-12-29
 
 First public alpha version (Linux amd64 and arm64, Windows x64). Expect rough edges, and keep a backup of your data.

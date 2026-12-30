@@ -7,6 +7,6 @@ authors.workspace = true
 description = "Installateur Windows de kconnect (par utilisateur, sans droits administrateur)"
 
 [target.'cfg(windows)'.dependencies]
-kconnect-i18n = { version = "0.0.1-alpha", path = "../kconnect-i18n" }
+kconnect-i18n = { version = "0.0.2-alpha", path = "../kconnect-i18n" }
 mslnk = "0.1.8"
 winreg = "0.55"

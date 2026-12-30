@@ -12,7 +12,7 @@ spirit of FileZilla), **RDP** remote desktop, a **Web** tab, a built-in **Pangol
 resources, a connection tree, an SSH key manager, shared credentials and an encrypted vault. It runs on
 Linux amd64, Linux arm64 (Raspberry Pi 4) and Windows x64, in French or English, with a light and a dark theme.
 
-**Current version: 0.0.1-alpha**, the first public alpha: expect rough edges and keep a backup of your data.
+**Current version: 0.0.2-alpha**, an early alpha: expect rough edges and keep a backup of your data.
 
 Written in Rust. The Web tab uses the operating system's web engine (WebView2 on Windows, WebKitGTK 4.1 on
 Linux); everything else is Rust ([docs/dependances-non-rust.md](docs/dependances-non-rust.md)). kconnect is a

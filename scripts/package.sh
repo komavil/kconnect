@@ -49,7 +49,9 @@ linux() {
     if [ -n "$FEATURES" ]; then
         case ",$FEATURES," in *,vaapi,*) deps="$deps, libva2, libva-drm2, libgbm1"; recs="$recs, va-driver-all";; esac
     fi
-    local debarch=amd64 bin=target/release/kconnect targ=()
+    # sans cible croisée : architecture de la machine (construction native arm64 par GitHub Actions)
+    local debarch bin=target/release/kconnect targ=()
+    debarch=$(dpkg --print-architecture)
     if [ -n "$LTARGET" ]; then
         targ=(--target "$LTARGET"); bin=target/$LTARGET/release/kconnect
         case "$LTARGET" in aarch64-*) debarch=arm64 ;; esac

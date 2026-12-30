@@ -23,19 +23,19 @@ vaapi = ["kconnect-rdp/vaapi"]
 v4l2 = ["kconnect-rdp/v4l2"]
 
 [dependencies]
-kconnect-i18n = { version = "0.0.1-alpha", path = "../kconnect-i18n" }
+kconnect-i18n = { version = "0.0.2-alpha", path = "../kconnect-i18n" }
 chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
 directories = "6"
 eframe = { version = "0.38.0", default-features = false, features = ["glow", "default_fonts", "x11", "wayland", "accesskit", "clipboard"] }
 egui = "0.38.0"
 futures = "0.3.34"
-kconnect-core = { version = "0.0.1-alpha", path = "../kconnect-core" }
-kconnect-net = { version = "0.0.1-alpha", path = "../kconnect-net" }
-kconnect-rdp = { version = "0.0.1-alpha", path = "../kconnect-rdp" }
-kconnect-pangolin = { version = "0.0.1-alpha", path = "../kconnect-pangolin" }
-kconnect-web = { version = "0.0.1-alpha", path = "../kconnect-web", optional = true }
+kconnect-core = { version = "0.0.2-alpha", path = "../kconnect-core" }
+kconnect-net = { version = "0.0.2-alpha", path = "../kconnect-net" }
+kconnect-rdp = { version = "0.0.2-alpha", path = "../kconnect-rdp" }
+kconnect-pangolin = { version = "0.0.2-alpha", path = "../kconnect-pangolin" }
+kconnect-web = { version = "0.0.2-alpha", path = "../kconnect-web", optional = true }
 raw-window-handle = { version = "0.6", optional = true }
-kconnect-term = { version = "0.0.1-alpha", path = "../kconnect-term" }
+kconnect-term = { version = "0.0.2-alpha", path = "../kconnect-term" }
 tokio = { version = "1.54.1", features = ["rt-multi-thread", "sync", "time", "macros"] }
 uuid = "1.29.3"
 zeroize = "1.9.2"

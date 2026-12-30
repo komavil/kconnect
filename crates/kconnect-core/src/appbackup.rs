@@ -97,10 +97,17 @@ pub struct CipherInfo {
     pub nonce: String,
 }
 
+/// Génération des numéros de version, écrite dans l'en-tête. Les numéros sont repartis de 0.0.1-alpha : un fichier sans
+/// ce champ (génération 0) vient d'une version d'avant et se restaure quel que soit son numéro.
+pub const GENERATION: u32 = 1;
+
 /// En-tête lisible (ordre des champs = ordre de la norme).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Header {
     pub format: u32,
+    /// Génération de la numérotation ([`GENERATION`]) ; absente = 0.
+    #[serde(default)]
+    pub generation: u32,
     pub app: String,
     pub version: String,
     pub created: String,
@@ -251,6 +258,39 @@ pub fn parse_version(v: &str) -> Option<(u64, u64, u64)> {
     Some(t)
 }
 
+/// Ordre SemVer 2.0 de deux versions (0.0.1-alpha < 0.0.1-beta < 0.0.1 ; métadonnées `+…` ignorées) ; `None` si illisible.
+pub fn compare_versions(a: &str, b: &str) -> Option<std::cmp::Ordering> {
+    use std::cmp::Ordering::*;
+    fn pre(v: &str) -> Option<&str> {
+        v.trim().split('+').next()?.split_once('-').map(|(_, p)| p)
+    }
+    let core = parse_version(a)?.cmp(&parse_version(b)?);
+    Some(core.then_with(|| match (pre(a), pre(b)) {
+        (None, None) => Equal,
+        (None, Some(_)) => Greater,
+        (Some(_), None) => Less,
+        (Some(x), Some(y)) => {
+            let (mut x, mut y) = (x.split('.'), y.split('.'));
+            loop {
+                let o = match (x.next(), y.next()) {
+                    (None, None) => return Equal,
+                    (None, Some(_)) => Less,
+                    (Some(_), None) => Greater,
+                    (Some(p), Some(q)) => match (p.parse::<u64>(), q.parse::<u64>()) {
+                        (Ok(p), Ok(q)) => p.cmp(&q),
+                        (Ok(_), Err(_)) => Less,
+                        (Err(_), Ok(_)) => Greater,
+                        _ => p.cmp(q),
+                    },
+                };
+                if o != Equal {
+                    return o;
+                }
+            }
+        }
+    }))
+}
+
 // ---------------------------------------------------------------- écriture ---
 
 /// Construit le fichier `.kbak` complet.
@@ -285,6 +325,7 @@ pub fn encode(items: &[Item], meta: &Meta, passphrase: &str) -> Result<Vec<u8>, 
     let nonce = random::<12>()?;
     let header = Header {
         format: 1,
+        generation: GENERATION,
         app: APP.into(),
         version: meta.version.clone(),
         created: meta.created.clone(),
@@ -351,10 +392,12 @@ pub fn check_header(h: &Header, installed: &str) -> Result<(), BackupError> {
     if h.app != APP {
         return Err(BackupError::OtherApp(h.app.clone()));
     }
-    let (b, i) = (parse_version(&h.version), parse_version(installed));
-    match (b, i) {
-        (Some(b), Some(i)) if b <= i => {}
-        (Some(_), Some(_)) => return Err(BackupError::NewerVersion { backup: h.version.clone(), installed: installed.into() }),
+    if h.generation > GENERATION {
+        return Err(BackupError::Header(tf!("génération {} inconnue (attendue : {} au plus)", "unknown generation {} (expected: {} at most)", h.generation, GENERATION)));
+    }
+    match compare_versions(&h.version, installed) {
+        Some(o) if o.is_le() || h.generation < GENERATION => {}
+        Some(_) => return Err(BackupError::NewerVersion { backup: h.version.clone(), installed: installed.into() }),
         _ => return Err(BackupError::Header(tf!("version illisible : {}", "unreadable version: {}", h.version))),
     }
     if h.kdf.name != "scrypt" || !(10..=20).contains(&h.kdf.log_n) || !(1..=32).contains(&h.kdf.r) || !(1..=16).contains(&h.kdf.p) {
@@ -876,7 +919,7 @@ mod tests {
         assert_eq!(&b[..6], b"KBAK1\n");
         let (h, line, off) = read_header(&b).unwrap();
         let s = std::str::from_utf8(line).unwrap();
-        assert!(s.starts_with("{\"format\":1,\"app\":\"kconnect\",\"version\":\"0.2.3\",\"created\":\"2026-12-26T10:00:00+01:00\",\"host\":\"poste01\",\"sha256\":\""), "{s}");
+        assert!(s.starts_with("{\"format\":1,\"generation\":1,\"app\":\"kconnect\",\"version\":\"0.2.3\",\"created\":\"2026-12-26T10:00:00+01:00\",\"host\":\"poste01\",\"sha256\":\""), "{s}");
         assert!(s.contains("\"kdf\":{\"name\":\"scrypt\",\"log_n\":15,\"r\":8,\"p\":1,\"salt\":\""));
         assert!(s.contains("\"cipher\":{\"name\":\"AES-256-GCM\",\"nonce\":\""));
         assert_eq!(b[off - 1], b'\n');
@@ -1066,6 +1109,7 @@ mod tests {
         let (salt, nonce) = ([1u8; 16], [2u8; 12]);
         let header = Header {
             format: 1,
+            generation: GENERATION,
             app: APP.into(),
             version: meta.version.clone(),
             created: meta.created.clone(),

@@ -9,7 +9,7 @@ authors.workspace = true
 # mélangent des épinglages exacts de `picky` incompatibles entre eux (connector 0.12 -> rc.26,
 # sspi 0.23.1 -> rc.27, server 0.13 -> connector 0.10). Voir docs/architecture.md.
 [dependencies]
-kconnect-i18n = { version = "0.0.1-alpha", path = "../kconnect-i18n" }
+kconnect-i18n = { version = "0.0.2-alpha", path = "../kconnect-i18n" }
 tracing = "0.1"
 ironrdp-connector = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b" }
 ironrdp-session = { git = "https://github.com/Devolutions/IronRDP", rev = "7145c8b" }
