@@ -862,9 +862,14 @@ impl App {
         if can_sftp {
             let mut open = false;
             ui.horizontal(|ui| {
-                if ui.small_button(tr("Fichiers (SFTP)", "Files (SFTP)")).on_hover_text(tr("Ouvrir le double panneau SFTP sur cette session SSH", "Open the SFTP dual pane on this SSH session")).clicked() {
-                    open = true;
-                }
+                ui.add_space(6.0);
+                theme::section(ui, tr("Terminal SSH", "SSH terminal"));
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    ui.add_space(6.0);
+                    if ui.small_button(tr("Ouvrir les fichiers", "Open files")).on_hover_text(tr("Transférer des fichiers par SFTP, dans un nouvel onglet", "Transfer files over SFTP, in a new tab")).clicked() {
+                        open = true;
+                    }
+                });
             });
             if open {
                 self.open_sftp_from_tab(i);

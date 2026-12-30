@@ -3,6 +3,7 @@
 ## [0.0.2-alpha] — 2026-12-29
 
 - **Fixed**: backups made by earlier versions can be restored again.
+- **SSH tab**: clearly marked as a terminal; the files open with a separate button.
 
 ## [0.0.1-alpha] — 2026-12-29
 

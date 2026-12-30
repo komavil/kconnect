@@ -160,9 +160,9 @@ fn generation_cle_connexion_ssh_terminal() {
     assert!(pump(&mut h, 20, |a| a.tabs.len() == 2 && *a.tabs[1].status() == kconnect_ui::term_tab::Status::Connected));
     assert!(h.state().hostkeys.is_empty());
 
-    // SFTP depuis la session SSH : bouton « Fichiers (SFTP) » de l'onglet terminal actif
+    // SFTP depuis la session SSH : bouton « Ouvrir les fichiers » de l'onglet terminal actif
     h.step();
-    h.get_by_label("Fichiers (SFTP)").click();
+    h.get_by_label("Ouvrir les fichiers").click();
     assert!(pump(&mut h, 20, |a| a.tabs.len() == 3 && *a.tabs[2].status() == kconnect_ui::term_tab::Status::Connected), "SFTP non ouvert");
     let ldir = tempfile::tempdir().unwrap();
     let rdir = tempfile::tempdir().unwrap();

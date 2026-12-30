@@ -648,7 +648,7 @@ impl FilesTab {
                             ui.label(RichText::new(tr("en attente", "queued")).color(theme::text_dim()));
                         }
                         JobStatus::Running => {
-                            ui.add(egui::ProgressBar::new(frac).desired_width(220.0).text(format!("{} / {}", fmt_size(done), fmt_size(total))));
+                            ui.add(egui::ProgressBar::new(frac).desired_width(220.0).text(if total > 0 { format!("{} / {}", fmt_size(done), fmt_size(total)) } else { tr("préparation…", "preparing…").to_string() }));
                             if ui.small_button(tr("Annuler", "Cancel")).clicked() {
                                 q.cancel(j.id);
                             }
