@@ -24,4 +24,4 @@ First public alpha version (Linux amd64 and arm64, Windows x64). Expect rough ed
 - Portable mode, English and French, light and dark themes. No telemetry.
 
 Known limits: Windows binaries are not code-signed (SmartScreen may warn); hardware video decoding and the Windows TUN
-mode have not been validated on real hardware; see *Known limits* in the README.
+mode have not been validated on real hardware.
