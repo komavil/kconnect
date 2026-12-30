@@ -25,6 +25,3 @@ KCONNECT_TARGET=aarch64-unknown-linux-gnu KCONNECT_FEATURES=v4l2 scripts/package
 
 Feature `v4l2`: Raspberry Pi 4 hardware H.264 decoding (bcm2835-codec, stateful V4L2 M2M, `v4l2r` crate), with
 automatic fallback to the Rust decoder. Feature `vaapi` (amd64): VA-API decoding.
-
-
-Architecture and choices: [docs/architecture.md](architecture.md).
