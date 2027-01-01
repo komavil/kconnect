@@ -14,6 +14,8 @@ use crate::theme;
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const LICENCE: &str = "AGPL-3.0-or-later";
 pub const URL_LICENCE: &str = "https://www.gnu.org/licenses/agpl-3.0.html";
+pub const URL_SITE: &str = "https://komavil.eu/fr/kconnect/";
+pub const URL_SITE_EN: &str = "https://komavil.eu/en/kconnect/";
 pub const URL_SOURCE: &str = "https://github.com/komavil/kconnect";
 pub const URL_DOC_PORTS: &str = "https://github.com/komavil/kconnect/blob/main/docs/ports.md";
 pub const URL_DOC_PORTS_EN: &str = "https://github.com/komavil/kconnect/blob/main/docs/ports.en.md";
@@ -171,6 +173,7 @@ pub struct TextesApropos {
     pub auteurs: &'static str,
     pub licence_lib: &'static str,
     pub licence_texte: &'static str,
+    pub site_lib: &'static str,
     pub source_lib: &'static str,
     pub slogan: &'static str,
     pub slogan_detail: &'static str,
@@ -184,6 +187,7 @@ pub const APROPOS_FR: TextesApropos = TextesApropos {
     auteurs: "Gregory Roche et Claude Code",
     licence_lib: "Licence",
     licence_texte: "texte de la licence",
+    site_lib: "Site web",
     source_lib: "Code source",
     slogan: "L'intelligence artificielle est formidable, ne lui faites pas confiance.",
     slogan_detail: "kconnect a été écrit avec l'aide d'une IA : malgré tous ses talents, elle se trompe parfois, exactement comme les humains. Vérifiez vos sauvegardes 😊",
@@ -197,6 +201,7 @@ pub const APROPOS_EN: TextesApropos = TextesApropos {
     auteurs: "Gregory Roche and Claude Code",
     licence_lib: "License",
     licence_texte: "license text",
+    site_lib: "Website",
     source_lib: "Source code",
     slogan: "Artificial intelligence is amazing — don't trust it.",
     slogan_detail: "kconnect was written with the help of an AI: for all its talents, it sometimes gets things wrong, exactly like humans do. Check your backups 😊",
@@ -230,6 +235,12 @@ pub fn apropos_view(ui: &mut Ui, en: &mut bool) -> Option<&'static str> {
                     lien = Some(URL_LICENCE);
                 }
             });
+            ui.end_row();
+            ui.label(RichText::new(t.site_lib).color(theme::text_dim()));
+            let site = if *en { URL_SITE_EN } else { URL_SITE };
+            if ui.link(site).clicked() {
+                lien = Some(site);
+            }
             ui.end_row();
             ui.label(RichText::new(t.source_lib).color(theme::text_dim()));
             if ui.link(URL_SOURCE).clicked() {
