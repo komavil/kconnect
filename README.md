@@ -5,6 +5,8 @@
   </picture>
 </h1>
 
+**by [Komavil](https://komavil.eu)** · [GitHub](https://github.com/komavil) · [YouTube](https://www.youtube.com/@komavil)
+
 **One client for your servers**: SSH, Telnet, file transfers, remote desktop and web pages, in tabs. For Windows, Linux and
 Raspberry Pi. Alpha version.
 
